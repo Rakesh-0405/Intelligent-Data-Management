@@ -1,0 +1,101 @@
+customer_id,first_name,last_name,email,phone,gender,city,state,country,registration_date,customer_status
+CUST00001,Kavya,Patel,kavya.patel34@gmail.com,9478274247,Female,BANGALORE,Andhra Pradesh,India,2023-08-29,Inactive
+CUST00001,Suresh,Naidu,suresh.naidu363@gmail.com,9330488803,Male,Chennai,Tamil Nadu,India,2024-10-26,Pending
+CUST00001,Kavya,Reddy,kavya.reddy383@gmail.com,9367491823,Female,Vijayawada,,India,2023-07-07,Inactive
+CUST00001,Neha,Mehta,neha.mehta693@gmail.com,9484992187,Female,Delhi,Delhi,India,2025-09-11,Active
+CUST00001,Rohit,Naidu,rohit.naidu739@gmail.com,9895306149,Male,Mumbai,Maharashtra,India,2023-09-27,Active
+CUST00001,Sneha,Gupta,sneha.gupta809@gmail.com,9016115335,Female,Delhi,Delhi,India,2023-02-04,Pending
+CUST00001,Manoj,Reddy,manoj.reddy834@gmail.com,9544102650,Female,Kolkata,West Bengal,India,2024-08-07,Active
+CUST00001,Amit,Verma,amit.verma876@gmail.com,9745592833,Male,Pune,,India,2023-05-29,Pending
+CUST00001,Priya,Kumar,priya.kumar885@gmail.com,9147562123,Male,Delhi,Delhi,India,2024-10-14,Pending
+CUST00001,Suresh,Mehta,suresh.mehta1009@gmail.com,9346863766,Male,Pune,Maharashtra,India,2024-01-22,Inactive
+CUST00001,Divya,Reddy,divya.reddy1014@gmail.com,9578872441,Male,Hyderabad,Telangana,India,2023-01-18,Pending
+CUST00001,Divya,Singh,divya.singh1184@gmail.com,9413021800,Female,Kolkata,West Bengal,India,2023-09-30,Inactive
+CUST00001,Neha,Singh,neha.singh1202@gmail.com,9244012935,Female,Bengaluru,Karnataka,India,2024-02-15,Pending
+CUST00001,Kiran,Singh,kiran.singh1206@gmail.com,9565829364,Female,Delhi,Delhi,India,2025-08-10,Pending
+CUST00001,Vikram,Kumar,vikram.kumar1290@gmail.com,9112060386,Female,Delhi,Delhi,India,2025-08-20,Pending
+CUST00001,Amit,Sharma,amit.sharma1346@gmail.com,9811166283,Male,Pune,Maharashtra,India,2025-09-08,Active
+CUST00001,Kavya,Singh,kavya.singh1355@gmail.com,9815525397,Male,Delhi,Delhi,India,2025-05-07,Active
+CUST00001,Pooja,Reddy,pooja.reddy1386@gmail.com,9030803043,Male,Vijayawada,Andhra Pradesh,India,2024-04-27,Inactive
+CUST00001,Neha,Naidu,neha.naidu1533@gmail.com,9907939602,Female,Mumbai,Maharashtra,India,2025-03-04,Inactive
+CUST00001,Sneha,Sharma,sneha.sharma1577@gmail.com,9302129756,Male,Chennai,Tamil Nadu,India,2024-01-11,Active
+CUST00001,Pooja,Singh,pooja.singh1698@gmail.com,9631650003,Male,Hyderabad,Telangana,India,2024-04-15,Active
+CUST00001,Divya,Mehta,divya.mehta1755@gmail.com,9169390597,Male,Hyderabad,Telangana,India,2024-10-01,Pending
+CUST00001,Vikram,Mehta,vikram.mehta1798@gmail.com,9762825609,Male,Bengaluru,Karnataka,India,2024-05-05,Pending
+CUST00001,Anjali,,anjali.verma1828@gmail.com,9330609186,Male,Chennai,Tamil Nadu,India,2025-04-21,Active
+CUST00001,Vikram,Naidu,vikram.naidu2200@gmail.com,9227224391,Female,Chennai,Tamil Nadu,India,2023-04-15,Inactive
+CUST00001,Rahul,Kumar,rahul.kumar2201@gmail.com,9050336302,Male,Vijayawada,Andhra Pradesh,India,2025-04-01,Active
+CUST00001,Neha,Naidu,neha.naidu2203@gmail.com,9695459056,Female,Kolkata,West Bengal,India,2023-02-13,Active
+CUST00001,Vikram,Mehta,vikram.mehta2244@gmail.com,9477127510,Female,Chennai,Tamil Nadu,India,2023-11-03,Pending
+CUST00001,Anjali,Naidu,anjali.naidu2259@gmail.com,9233988822,Male,Vijayawada,Andhra Pradesh,India,2024-12-14,Inactive
+CUST00001,Arjun,Verma,arjun.verma2260@gmail.com,9031344885,Female,Vijayawada,Andhra Pradesh,India,2025-04-07,Pending
+CUST00001,Rohit,Naidu,rohit.naidu2317@gmail.com,9282424912,Male,Vijayawada,Andhra Pradesh,India,2023-03-26,Inactive
+CUST00001,Sneha,Verma,sneha.verma2448@gmail.com,9012288589,Female,Chennai,Tamil Nadu,India,2023-05-06,Pending
+CUST00001,Manoj,Patel,manoj.patel2576@gmail.com,9470964337,Female,Bengaluru,Karnataka,India,2024-09-23,Inactive
+CUST00001,Sneha,Verma,sneha.verma2965@gmail.com,9504568129,Female,Chennai,Tamil Nadu,India,2025-04-02,Active
+CUST00001,Manoj,Patel,manoj.patel2984@gmail.com,9192221757,Female,Pune,Maharashtra,India,2024-05-09,Inactive
+CUST00001,Sneha,Gupta,sneha.gupta3072@gmail.com,9543498063,Male,Bengaluru,Karnataka,India,2024-11-17,Active
+CUST00001,Divya,Kumar,divya.kumar3195@gmail.com,9746570990,Male,Mumbai,Maharashtra,India,2023-09-06,Pending
+CUST00001,Neha,Reddy,neha.reddy3264@gmail.com,9487436375,Female,Kolkata,West Bengal,India,2024-08-14,Inactive
+CUST00001,Kavya,Naidu,kavya.naidu3301@gmail.com,9335577142,Male,Bengaluru,Karnataka,India,2023-11-22,Active
+CUST00001,Divya,Naidu,divya.naidu3535@gmail.com,9291905393,Male,Pune,Maharashtra,India,2025-09-22,Active
+CUST00001,Neha,Gupta,neha.gupta3539@gmail.com,9222089586,Female,Kolkata,West Bengal,India,2024-03-05,Active
+CUST00001,Pooja,Patel,pooja.patel3755@gmail.com,9368854412,Female,Bengaluru,Karnataka,India,2024-10-22,Pending
+CUST00001,Sneha,Naidu,sneha.naidu3906@gmail.com,9999000842,Male,Hyderabad,Telangana,India,2025-06-17,Pending
+CUST00001,Arjun,Rao,arjun.rao4017@gmail.com,9876807426,Male,Vijayawada,Andhra Pradesh,India,2025-08-05,Active
+CUST00001,Kavya,Patel,kavya.patel4089@gmail.com,9961821012,Female,Hyderabad,Telangana,India,2023-07-01,Pending
+CUST00001,Sneha,Rao,sneha.rao4186@gmail.com,9140818614,Female,Mumbai,Maharashtra,India,2023-04-27,Inactive
+CUST00001,Neha,Sharma,neha.sharma4355@gmail.com,9860870874,Male,Kolkata,West Bengal,India,2025-08-05,Active
+CUST00001,Priya,Rao,priya.rao4358@gmail.com,9035757634,Male,Hyderabad,Telangana,India,2024-05-23,Active
+CUST00001,Kavya,Verma,kavya.verma4665@gmail.com,9420819745,Male,Kolkata,West Bengal,India,2023-03-17,Inactive
+CUST00001,Arjun,Mehta,arjun.mehta4834@gmail.com,9212208871,Male,Vijayawada,Andhra Pradesh,India,2025-02-12,Inactive
+CUST00001,Arjun,Rao,arjun.rao4837@gmail.com,9801543813,Male,Vijayawada,Andhra Pradesh,India,2023-05-18,Active
+CUST00001,Amit,Patel,amit.patel4871@gmail.com,9497002293,Male,Mumbai,Maharashtra,India,2025-07-25,Pending
+CUST00001,Rohit,Verma,rohit.verma4979@gmail.com,9464636010,Female,Delhi,Delhi,India,2024-10-13,Pending
+CUST00001,Vikram,Kumar,vikram.kumar5226@gmail.com,9049165531,Male,Delhi,Delhi,India,2025-07-20,Inactive
+CUST00001,Kavya,Sharma,kavya.sharma5352@gmail.com,9467951906,Male,Chennai,Tamil Nadu,India,2023-08-12,Active
+CUST00001,Arjun,Mehta,arjun.mehta5446@gmail.com,9886027669,Female,Pune,Maharashtra,India,2024-09-01,Pending
+CUST00001,Neha,Mehta,neha.mehta5807@gmail.com,9176177447,Male,Hyderabad,Telangana,India,2023-05-06,Inactive
+CUST00001,Suresh,Mehta,suresh.mehta5956@gmail.com,9949865597,Male,Mumbai,Maharashtra,India,2024-08-11,Pending
+CUST00001,Manoj,Mehta,manoj.mehta5982@gmail.com,9435008526,Male,Mumbai,Maharashtra,India,2025-02-07,Pending
+CUST00001,Suresh,Kumar,suresh.kumar6066@gmail.com,9280199239,Female,Vijayawada,Andhra Pradesh,India,2023-04-22,Inactive
+CUST00001,Arjun,Sharma,arjun.sharma6195@gmail.com,9734408421,Female,Hyderabad,Telangana,India,2023-08-29,Active
+CUST00001,Priya,Sharma,priya.sharma6377@gmail.com,9609861513,Male,Kolkata,West Bengal,India,2023-12-19,Pending
+CUST00001,Kavya,Gupta,kavya.gupta6429@gmail.com,9700417721,Female,,Maharashtra,India,2024-12-30,Inactive
+CUST00001,Priya,Mehta,priya.mehta6534@gmail.com,9949840416,Male,Bengaluru,Karnataka,India,2025-01-09,Active
+CUST00001,Anjali,Singh,anjali.singh6599@gmail.com,9948343111,Male,Delhi,Delhi,India,2024-08-18,Inactive
+CUST00001,Priya,Kumar,priya.kumar6701@gmail.com,9432819280,Male,Kolkata,West Bengal,India,2024-11-01,Active
+CUST00001,Divya,Verma,divya.verma6803@gmail.com,9290653466,Female,Pune,Maharashtra,India,2024-12-13,Active
+CUST00001,Arjun,Kumar,arjun.kumar7005@gmail.com,9159675886,Male,Delhi,Delhi,India,2023-07-04,Active
+CUST00001,Neha,Gupta,neha.gupta7100@gmail.com,9400226100,Female,Mumbai,Maharashtra,India,2024-06-24,Pending
+CUST00001,Neha,Sharma,neha.sharma7150@gmail.com,9218168710,Male,Vijayawada,Andhra Pradesh,India,2023-09-13,Pending
+CUST00001,Arjun,Mehta,arjun.mehta7247@gmail.com,,Female,Delhi,Delhi,India,2023-01-27,Inactive
+CUST00001,Neha,Singh,neha.singh7293@gmail.com,9474413849,Female,Bengaluru,Karnataka,India,2025-09-16,Active
+CUST00001,Kavya,,kavya.verma7344@gmail.com,9352982029,Female,Mumbai,Maharashtra,India,2025-02-24,Pending
+CUST00001,Kavya,Sharma,kavya.sharma7494@gmail.com,9216575450,Female,Bengaluru,Karnataka,India,2023-02-25,Active
+CUST00001,Neha,Sharma,neha.sharma7507@gmail.com,9446248199,Female,Delhi,Delhi,India,2024-02-25,Pending
+CUST00001,Suresh,Rao,suresh.rao7669@gmail.com,9996403989,Male,Kolkata,West Bengal,India,2023-09-22,Inactive
+CUST00001,Pooja,Kumar,pooja.kumar7703@gmail.com,9020450611,Female,Pune,Maharashtra,India,2024-11-25,Active
+CUST00001,Neha,Patel,neha.patel8034@gmail.com,9521552769,Female,Mumbai,Maharashtra,India,2023-02-19,Pending
+CUST00001,Suresh,Verma,suresh.verma8043@gmail.com,9042584932,Male,Chennai,Tamil Nadu,India,2024-12-01,Pending
+CUST00001,Anjali,Gupta,anjali.gupta8127@gmail.com,9205377514,Male,Delhi,Delhi,India,2024-01-03,Inactive
+CUST00001,Kavya,Sharma,kavya.sharma8143@gmail.com,9489969468,Male,Kolkata,West Bengal,India,2024-03-05,Active
+CUST00001,Anjali,Patel,anjali.patel8278@gmail.com,9938860744,Male,Pune,Maharashtra,India,2024-04-03,Active
+CUST00001,Priya,Patel,priya.patel8308@gmail.com,9778262128,Male,Delhi,Delhi,India,2024-05-20,Inactive
+CUST00001,Amit,Mehta,amit.mehta8312@gmail.com,9434961667,Male,Vijayawada,Andhra Pradesh,India,2025-04-24,Inactive
+CUST00001,Amit,Kumar,amit.kumar8618@gmail.com,9238062875,Female,Bengaluru,Karnataka,India,2024-09-04,Inactive
+CUST00001,Neha,Sharma,neha.sharma8653@gmail.com,9789694150,Female,Mumbai,Maharashtra,India,2025-07-03,Pending
+CUST00001,Sneha,Rao,sneha.rao8718@gmail.com,9931289822,Male,Vijayawada,Andhra Pradesh,India,2025-02-18,Pending
+CUST00001,Divya,Naidu,divya.naidu8856@gmail.com,9031853844,Female,Delhi,Delhi,India,2024-07-05,Inactive
+CUST00001,Divya,Singh,divya.singh9066@gmail.com,9026843917,Female,Vijayawada,Andhra Pradesh,India,2023-07-07,Inactive
+CUST00001,Kiran,Mehta,kiran.mehta9203@gmail.com,9844362502,Female,Pune,Maharashtra,India,2024-09-03,Inactive
+CUST00001,Neha,Naidu,neha.naidu9256@gmail.com,9345387969,Female,Kolkata,,India,2025-08-03,Inactive
+CUST00001,Kiran,Singh,kiran.singh9278@gmail.com,9812672595,Female,Pune,Maharashtra,India,2024-01-06,Pending
+CUST00001,Vikram,Mehta,vikram.mehta9450@gmail.com,9526453222,Male,Chennai,Tamil Nadu,India,2023-09-21,Pending
+CUST00001,Kavya,Gupta,kavya.gupta9456@gmail.com,9918874502,Female,Kolkata,West Bengal,India,2025-03-24,Inactive
+CUST00001,Manoj,Sharma,manoj.sharma9476@gmail.com,9108911176,Female,Chennai,Tamil Nadu,India,2023-09-04,Inactive
+CUST00001,Divya,Gupta,divya.gupta9520@gmail.com,9757310790,Male,Chennai,Tamil Nadu,India,2025-04-23,Active
+CUST00001,Priya,Patel,priya.patel9551@gmail.com,9754035544,Female,Kolkata,West Bengal,India,2024-11-06,Active
+CUST00001,Rahul,Sharma,rahul.sharma9601@gmail.com,9861553073,Male,Kolkata,West Bengal,India,2023-08-21,Inactive
+CUST00001,Divya,Kumar,divya.kumar9887@gmail.com,9164964581,Female,Pune,Maharashtra,India,2024-04-16,Active
+CUST00001,Rohit,Naidu,rohit.naidu9994@gmail.com,9206036571,Male,Kolkata,West Bengal,India,2025-05-02,Inactive

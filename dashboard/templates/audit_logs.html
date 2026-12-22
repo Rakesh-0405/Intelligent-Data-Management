@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Audit Logs | Intelligent Data Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .audit-filter-section {
+            background: #f8fafc;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .audit-filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .audit-filter-grid label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .audit-filter-grid input,
+        .audit-filter-grid select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .filter-button {
+            background: #315fe5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .clear-button {
+            background: #64748b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .audit-message {
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 5px;
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .audit-count {
+            margin: 15px 0;
+            color: #475569;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Intelligent Data Management</h1>
+            <p>System Activity & Audit History</p>
+        </div>
+
+        <span class="status">Audit Logs</span>
+    </header>
+
+    <main class="container">
+
+        <section class="report-section">
+
+            <h2>Audit Logs</h2>
+
+            <p>
+                Track customer creation, modification and deletion activities.
+            </p>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="audit-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+
+            <!-- Audit Log Filters -->
+            <div class="audit-filter-section">
+
+                <h3>Search & Filter Audit Logs</h3>
+
+                <form method="GET"
+                      action="{{ url_for('audit_logs') }}">
+
+                    <div class="audit-filter-grid">
+
+                        <div>
+                            <label for="customer_id">
+                                Customer ID
+                            </label>
+
+                            <input type="text"
+                                   id="customer_id"
+                                   name="customer_id"
+                                   placeholder="Enter Customer ID"
+                                   value="{{ customer_id }}">
+                        </div>
+
+
+                        <div>
+                            <label for="action_type">
+                                Action Type
+                            </label>
+
+                            <select id="action_type"
+                                    name="action_type">
+
+                                <option value="">All Actions</option>
+
+                                <option value="CREATE"
+                                    {% if action_type == 'CREATE' %}selected{% endif %}>
+                                    CREATE
+                                </option>
+
+                                <option value="UPDATE"
+                                    {% if action_type == 'UPDATE' %}selected{% endif %}>
+                                    UPDATE
+                                </option>
+
+                                <option value="DELETE"
+                                    {% if action_type == 'DELETE' %}selected{% endif %}>
+                                    DELETE
+                                </option>
+
+                            </select>
+                        </div>
+
+
+                        <div>
+                            <label for="start_date">
+                                Start Date
+                            </label>
+
+                            <input type="date"
+                                   id="start_date"
+                                   name="start_date"
+                                   value="{{ start_date }}">
+                        </div>
+
+
+                        <div>
+                            <label for="end_date">
+                                End Date
+                            </label>
+
+                            <input type="date"
+                                   id="end_date"
+                                   name="end_date"
+                                   value="{{ end_date }}">
+                        </div>
+
+                    </div>
+
+
+                    <div class="filter-actions">
+
+                        <button type="submit"
+                                class="filter-button">
+                            Apply Filters
+                        </button>
+
+                        <a href="{{ url_for('audit_logs') }}"
+                           class="clear-button">
+                            Clear Filters
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- Audit Records Count -->
+            <div class="audit-count">
+                Total matching records: {{ logs|length }}
+            </div>
+
+
+            <!-- Audit Logs Table -->
+            <div class="table-container">
+
+                <table class="customer-table">
+
+                    <thead>
+                        <tr>
+                            <th>Log ID</th>
+                            <th>Customer ID</th>
+                            <th>Action</th>
+                            <th>Description</th>
+                            <th>Performed At</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for log in logs %}
+
+                        <tr>
+
+                            <td>{{ log.log_id }}</td>
+
+                            <td>
+                                {{ log.customer_id or '-' }}
+                            </td>
+
+                            <td>
+                                <span class="customer-status">
+                                    {{ log.action_type }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ log.action_description }}
+                            </td>
+
+                            <td>
+                                {{ log.performed_at }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5" class="no-records">
+                                No audit records found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Back to Dashboard -->
+            <div class="customer-actions">
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="back-button">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            Intelligent Data Management & Data Quality Monitoring System
+        </p>
+    </footer>
+
+</body>
+</html>

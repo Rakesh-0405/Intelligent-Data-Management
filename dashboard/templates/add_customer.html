@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Customer | Intelligent Data Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Intelligent Data Management</h1>
+            <p>Customer Information Management</p>
+        </div>
+
+        <span class="status">Add Customer</span>
+    </header>
+
+    <main class="container">
+
+        <section class="report-section">
+
+            <h2>Add New Customer</h2>
+
+            <p>
+                Enter the customer information below to register
+                a new customer in the database.
+            </p>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="{{ 'success-message' if category == 'success' else 'error-message' }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('add_customer') }}">
+
+                <div class="customer-form-grid">
+
+                    <div class="form-group">
+                        <label for="customer_id">Customer ID</label>
+                        <input type="text"
+                               id="customer_id"
+                               name="customer_id"
+                               placeholder="Example: CUST10001"
+                               value="{{ request.form.get('customer_id', '') }}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="first_name">First Name</label>
+                        <input type="text"
+                               id="first_name"
+                               name="first_name"
+                               value="{{ request.form.get('first_name', '') }}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="last_name">Last Name</label>
+                        <input type="text"
+                               id="last_name"
+                               name="last_name"
+                               value="{{ request.form.get('last_name', '') }}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               value="{{ request.form.get('email', '') }}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="text"
+                               id="phone"
+                               name="phone"
+                               maxlength="10"
+                               placeholder="10-digit mobile number"
+                               value="{{ request.form.get('phone', '') }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text"
+                               id="city"
+                               name="city"
+                               value="{{ request.form.get('city', '') }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text"
+                               id="state"
+                               name="state"
+                               value="{{ request.form.get('state', '') }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text"
+                               id="country"
+                               name="country"
+                               value="{{ request.form.get('country', '') }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customer_status">Customer Status</label>
+                        <select id="customer_status"
+                                name="customer_status"
+                                required>
+                            <option value="">Select Status</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="customer-actions">
+
+                    <button type="submit" class="view-button">
+                        Save Customer
+                    </button>
+
+                    <a href="{{ url_for('dashboard') }}"
+                       class="back-button">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            Intelligent Data Management & Data Quality Monitoring System
+        </p>
+    </footer>
+
+</body>
+</html>

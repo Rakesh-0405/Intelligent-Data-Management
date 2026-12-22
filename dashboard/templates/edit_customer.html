@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Customer | Intelligent Data Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Intelligent Data Management</h1>
+            <p>Customer Information Management</p>
+        </div>
+
+        <span class="status">Edit Customer</span>
+    </header>
+
+    <main class="container">
+
+        <section class="report-section">
+
+            <h2>Edit Customer Details</h2>
+
+            <p>Update the customer information below.</p>
+
+            <form method="POST">
+
+                <div class="customer-details-grid">
+
+                    <div class="detail-item">
+                        <label for="first_name">First Name</label>
+                        <input type="text" id="first_name"
+                               name="first_name"
+                               value="{{ customer.first_name or '' }}"
+                               required>
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="last_name">Last Name</label>
+                        <input type="text" id="last_name"
+                               name="last_name"
+                               value="{{ customer.last_name or '' }}"
+                               required>
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="email">Email</label>
+                        <input type="email" id="email"
+                               name="email"
+                               value="{{ customer.email or '' }}"
+                               required>
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="phone">Phone</label>
+                        <input type="text" id="phone"
+                               name="phone"
+                               value="{{ customer.phone or '' }}">
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="city">City</label>
+                        <input type="text" id="city"
+                               name="city"
+                               value="{{ customer.city or '' }}">
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="state">State</label>
+                        <input type="text" id="state"
+                               name="state"
+                               value="{{ customer.state or '' }}">
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="customer_status">Customer Status</label>
+                        <select id="customer_status"
+                                name="customer_status">
+                            <option value="Active"
+                                {% if customer.customer_status == 'Active' %}selected{% endif %}>
+                                Active
+                            </option>
+
+                            <option value="Pending"
+                                {% if customer.customer_status == 'Pending' %}selected{% endif %}>
+                                Pending
+                            </option>
+
+                            <option value="Inactive"
+                                {% if customer.customer_status == 'Inactive' %}selected{% endif %}>
+                                Inactive
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="back-button">
+                    Save Changes
+                </button>
+
+                <a href="{{ url_for('customer_details',
+                                   customer_id=customer.customer_id) }}"
+                   class="back-button">
+                    Cancel
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            Intelligent Data Management & Data Quality Monitoring System
+        </p>
+    </footer>
+
+</body>
+</html>

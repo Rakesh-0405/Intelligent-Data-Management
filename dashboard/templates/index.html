@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Intelligent Data Management Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div>
+            <h1>Intelligent Data Management</h1>
+            <p>Data Quality Monitoring Dashboard</p>
+        </div>
+
+        <div class="header-actions">
+            <span class="status">System Dashboard</span>
+
+            <a href="{{ url_for('audit_logs') }}"
+               class="view-button">
+                Audit Logs
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section class="welcome">
+            <h2>Welcome to Data Quality Monitoring</h2>
+            <p>
+                Monitor customer data, identify quality issues,
+                and track data quality performance.
+            </p>
+        </section>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <section class="dashboard-messages" aria-live="polite">
+                    {% for category, message in messages %}
+                        <div class="{{ 'success-message' if category == 'success' else 'error-message' }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Data Quality Metrics -->
+        <section class="metrics">
+
+            <div class="metric-card">
+                <h3>Total Records</h3>
+                <p id="total-records">{{ total_records }}</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Completeness</h3>
+                <p id="completeness">{{ completeness }}%</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Validity</h3>
+                <p id="validity">{{ validity }}%</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Uniqueness</h3>
+                <p id="uniqueness">{{ uniqueness }}%</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Consistency</h3>
+                <p id="consistency">{{ consistency }}%</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Overall Quality</h3>
+                <p id="overall-quality">{{ overall_quality }}%</p>
+            </div>
+
+        </section>
+
+        <!-- Data Quality Issues -->
+        <section class="report-section issues-section">
+
+            <h2>Data Quality Issues Summary</h2>
+
+            <p>
+                Issues identified in the original customer dataset
+                before data cleaning and validation.
+            </p>
+
+            <div class="issues-grid">
+
+                {% for issue in issue_summary %}
+
+                    <div class="issue-card">
+                        <h3>{{ issue.name }}</h3>
+
+                        <p class="issue-count">
+                            {{ issue.count }}
+                        </p>
+
+                        <p class="issue-description">
+                            {{ issue.description }}
+                        </p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- Data Quality Overview Chart -->
+        <section class="report-section">
+
+            <h2>Data Quality Overview</h2>
+
+            <p>
+                The dashboard monitors customer data quality
+                using completeness, validity, uniqueness,
+                and consistency measurements.
+            </p>
+
+            <div class="chart-container">
+                <canvas id="qualityChart"></canvas>
+            </div>
+
+        </section>
+
+        <!-- Historical Data Quality Trend -->
+        <section class="report-section">
+
+            <h2>Historical Data Quality Trend</h2>
+
+            <p>
+                Track how customer data quality scores change across saved daily snapshots.
+                Run the daily snapshot script on different dates to build a meaningful trend.
+            </p>
+
+            {% if quality_history %}
+
+                <p class="record-summary">
+                    Historical snapshots available:
+                    {{ quality_history|length }}
+                </p>
+
+                <div class="chart-container">
+                    <canvas id="qualityTrendChart"></canvas>
+                </div>
+
+            {% else %}
+
+                <p class="no-records">
+                    No historical snapshots are available yet. Run
+                    <code>python src/data_quality_history.py</code> to save a snapshot.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Customer Records Management -->
+        <section class="report-section customer-section">
+
+            <div class="customer-section-heading">
+
+                <div>
+                    <h2>Customer Records Management</h2>
+
+                    <p>
+                        View, search, add and manage customer
+                        information stored in the MySQL database.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('add_customer') }}"
+                   class="view-button">
+                    + Add Customer
+                </a>
+
+            </div>
+
+            <!-- Search Form -->
+            <form method="GET"
+                  action="/"
+                  class="search-form">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search by ID, name, email, phone, city or status"
+                    value="{{ search }}"
+                >
+
+                <button type="submit">Search</button>
+
+                {% if search %}
+
+                    <a href="{{ url_for('dashboard') }}"
+                       class="clear-search">
+                        Clear
+                    </a>
+
+                {% endif %}
+
+            </form>
+
+            <!-- Record Summary -->
+            <p class="record-summary">
+
+                {% if total_customers > 0 %}
+
+                    Showing
+                    {{ (page - 1) * 10 + 1 }}
+                    -
+                    {{ (page - 1) * 10 + customers|length }}
+                    of {{ total_customers }} matching customer records.
+
+                {% else %}
+
+                    No matching customer records found.
+
+                {% endif %}
+
+            </p>
+
+            <!-- Customer Table -->
+            <div class="table-container">
+
+                <table class="customer-table">
+
+                    <thead>
+                        <tr>
+                            <th>Customer ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>City</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for customer in customers %}
+
+                            <tr>
+
+                                <td>{{ customer.customer_id }}</td>
+
+                                <td>{{ customer.first_name }}</td>
+
+                                <td>{{ customer.last_name }}</td>
+
+                                <td>{{ customer.email }}</td>
+
+                                <td>{{ customer.phone or '-' }}</td>
+
+                                <td>{{ customer.city or '-' }}</td>
+
+                                <td>
+                                    <span class="customer-status">
+                                        {{ customer.customer_status or 'Not Available' }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <a
+                                        href="{{ url_for(
+                                            'customer_details',
+                                            customer_id=customer.customer_id
+                                        ) }}"
+                                        class="view-button">
+                                        View
+                                    </a>
+                                </td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+                                <td colspan="8" class="no-records">
+                                    No customer records found.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Pagination -->
+            {% if total_pages > 1 %}
+
+                <div class="pagination">
+
+                    {% if page > 1 %}
+
+                        <a href="{{ url_for(
+                            'dashboard',
+                            page=page - 1,
+                            search=search
+                        ) }}">
+                            Previous
+                        </a>
+
+                    {% else %}
+
+                        <span class="pagination-disabled">
+                            Previous
+                        </span>
+
+                    {% endif %}
+
+                    {% for page_number in range(1, total_pages + 1) %}
+
+                        {% if page_number == page %}
+
+                            <span class="current-page">
+                                {{ page_number }}
+                            </span>
+
+                        {% elif page_number <= 3
+                            or page_number > total_pages - 2
+                            or (page_number >= page - 1
+                            and page_number <= page + 1) %}
+
+                            <a href="{{ url_for(
+                                'dashboard',
+                                page=page_number,
+                                search=search
+                            ) }}">
+                                {{ page_number }}
+                            </a>
+
+                        {% elif page_number == 4 and page > 5 %}
+
+                            <span class="pagination-dots">...</span>
+
+                        {% elif page_number == total_pages - 2
+                            and page < total_pages - 4 %}
+
+                            <span class="pagination-dots">...</span>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                    {% if page < total_pages %}
+
+                        <a href="{{ url_for(
+                            'dashboard',
+                            page=page + 1,
+                            search=search
+                        ) }}">
+                            Next
+                        </a>
+
+                    {% else %}
+
+                        <span class="pagination-disabled">
+                            Next
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            Intelligent Data Management & Data Quality Monitoring System
+        </p>
+    </footer>
+
+    <!-- Historical Data Quality Trend Chart Data -->
+    {% if quality_history %}
+
+    <script id="qualityHistoryData" type="application/json">
+        {{ quality_history | tojson }}
+    </script>
+
+    <script>
+
+        const qualityHistory = JSON.parse(
+            document.getElementById("qualityHistoryData").textContent
+        );
+
+        const trendCanvas = document.getElementById("qualityTrendChart");
+
+        if (trendCanvas && qualityHistory.length > 0) {
+
+            const trendLabels = qualityHistory.map(
+                item => item.snapshot_date
+            );
+
+            new Chart(trendCanvas, {
+
+                type: "line",
+
+                data: {
+
+                    labels: trendLabels,
+
+                    datasets: [
+
+                        {
+                            label: "Completeness",
+                            data: qualityHistory.map(
+                                item => Number(item.completeness)
+                            ),
+                            tension: 0.25
+                        },
+
+                        {
+                            label: "Validity",
+                            data: qualityHistory.map(
+                                item => Number(item.validity)
+                            ),
+                            tension: 0.25
+                        },
+
+                        {
+                            label: "Uniqueness",
+                            data: qualityHistory.map(
+                                item => Number(item.uniqueness_score)
+                            ),
+                            tension: 0.25
+                        },
+
+                        {
+                            label: "Consistency",
+                            data: qualityHistory.map(
+                                item => Number(item.consistency)
+                            ),
+                            tension: 0.25
+                        },
+
+                        {
+                            label: "Overall Quality",
+                            data: qualityHistory.map(
+                                item => Number(item.overall_quality)
+                            ),
+                            tension: 0.25,
+                            borderWidth: 3
+                        }
+
+                    ]
+
+                },
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    interaction: {
+                        mode: "index",
+                        intersect: false
+                    },
+
+                    scales: {
+
+                        y: {
+                            min: 0,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: "Quality Score (%)"
+                            }
+                        },
+
+                        x: {
+                            title: {
+                                display: true,
+                                text: "Snapshot Date"
+                            }
+                        }
+
+                    },
+
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: "bottom"
+                        }
+                    }
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+    {% endif %}
+
+    <!-- Existing Dashboard JavaScript -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
